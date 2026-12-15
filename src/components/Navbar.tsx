@@ -75,7 +75,7 @@ export const Navbar: React.FC = () => {
             aria-label="Crevello home"
           >
             <img
-              src="/images/blacklogo-header.png"
+              src={`${import.meta.env.BASE_URL}images/blacklogo-header.png`}
               alt="Crevello — Integrated Marketing Firm"
               className="h-8 md:h-9 lg:h-10 w-auto select-none"
               draggable={false}

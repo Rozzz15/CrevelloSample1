@@ -111,7 +111,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'Bright Home Renovation',
     category: 'RENOVATION / WEBSITE',
     description: 'Digital presence and marketing support.',
-    image: '/images/bright-home.jpg',
+    image: `${import.meta.env.BASE_URL}images/bright-home.jpg`,
     imageAlt:
       'Architectural visual concept representing Bright Home Renovation — minimalist oak kitchen with honed travertine island and natural daylight',
     placeholderLabel: 'Illustrative concept visual',
@@ -124,7 +124,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'Chadwick Tours & Charters',
     category: 'TRANSPORTATION / WEBSITE',
     description: 'Website and service presentation.',
-    image: '/images/chadwickbanner.png',
+    image: `${import.meta.env.BASE_URL}images/chadwickbanner.png`,
     imageAlt:
       'Chadwick Tours & Charters home page banner — Tours & Charters Ontario & Quebec over a motorcoach, passenger van and sprinter in front of a grand historic hotel',
     placeholderLabel: 'Live site banner',

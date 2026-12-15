@@ -207,7 +207,7 @@ export const HeroVisual: React.FC = () => {
 
           {/* Crevello C mark (transparent background cut from C.jpg) */}
           <motion.image
-            href="/images/c-mark.png"
+            href={`${import.meta.env.BASE_URL}images/c-mark.png`}
             x="152"
             y="144"
             width="176"

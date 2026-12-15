@@ -34,7 +34,7 @@ export const About: React.FC = () => {
             <div className="relative overflow-hidden bg-[#E9E9E2] border border-[#151515]/12 group">
               <div className="aspect-[4/5] w-full overflow-hidden">
                 <img
-                  src="/images/about-crevello.png"
+                  src={`${import.meta.env.BASE_URL}images/about-crevello.png`}
                   alt="Crevello founders in suits with the tagline We built Crevello so you never have to build alone"
                   loading="lazy"
                   className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]"

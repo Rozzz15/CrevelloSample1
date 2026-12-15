@@ -32,7 +32,7 @@ export const Footer: React.FC = () => {
               className="inline-block mb-4"
             >
               <img
-                src="/images/logo-whiteletter.jpg"
+                src={`${import.meta.env.BASE_URL}images/logo-whiteletter.jpg`}
                 alt="Crevello — Integrated Marketing Firm"
                 className="h-12 sm:h-14 w-auto mix-blend-screen"
               />
