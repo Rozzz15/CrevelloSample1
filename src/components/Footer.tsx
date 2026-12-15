@@ -1,92 +1,60 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
+import { motion } from 'framer-motion';
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
-import { BRAND, NAV_ITEMS, SERVICES } from '../data/content';
-import { gsap, prefersReducedMotion, MOTION } from '../lib/motion';
+import { BRAND, NAV_ITEMS } from '../data/crevello';
 
-interface FooterProps {
-  onNavigate: (href: string) => void;
-}
-
-export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
-  const footerRef = useRef<HTMLElement>(null);
-  const wordmarkRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!footerRef.current || !wordmarkRef.current || prefersReducedMotion()) return;
-
-    const contactEl = document.getElementById('contact');
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        wordmarkRef.current,
-        { clipPath: 'inset(88% 0% 0% 0%)', yPercent: 16 },
-        {
-          clipPath: 'inset(0% 0% 0% 0%)',
-          yPercent: 0,
-          duration: 0.95,
-          ease: MOTION.ease.sharp,
-          scrollTrigger: {
-            trigger: contactEl || footerRef.current,
-            start: contactEl ? 'bottom 88%' : 'top 92%',
-            toggleActions: MOTION.trigger.toggleOnce,
-          },
-        }
-      );
-    }, footerRef);
-
-    return () => ctx.revert();
-  }, []);
-
-  const handleLink = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+export const Footer: React.FC = () => {
+  const scrollToSection = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
     e.preventDefault();
-    onNavigate(href);
+    const id = href.replace('#', '');
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <footer
-      ref={footerRef}
-      data-surface="gold"
-      className="footer-reveal relative z-0 surface-gold pt-14 sm:pt-20 pb-8 overflow-hidden"
-    >
-      <div className="crevello-container">
-        {/* Top Footer Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-[#141516]/25">
-          {/* Brand Column */}
-          <div className="sm:col-span-2 lg:col-span-4 flex flex-col justify-between gap-6">
-            <div>
-              <a
-                href="#top"
-                onClick={(e) => handleLink(e, '#top')}
-                aria-label="Crevello — Back to top"
-                className="inline-block w-[164px] h-10"
-              >
-                <img
-                  src={BRAND.logos.dark.src}
-                  alt={BRAND.logos.dark.alt}
-                  width={BRAND.logos.dark.width}
-                  height={BRAND.logos.dark.height}
-                  loading="lazy"
-                  className="w-full h-full object-contain object-left"
-                />
-              </a>
-              <p className="text-sm sm:text-base text-[#141516]/85 mt-4 max-w-[34ch] leading-relaxed">
-                {BRAND.metaDescription}
-              </p>
-            </div>
-            <p className="type-label text-[11px] text-[#141516]/75">
-              {BRAND.locationFull}
+    <footer className="relative bg-[#151515] text-[#F7F7F2] border-t border-[#252525] overflow-hidden">
+      <div className="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-14 pt-16 sm:pt-20 pb-8">
+        {/* Top Metadata Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14 border-b border-[#252525]">
+          {/* Brand Summary */}
+          <div className="md:col-span-5 flex flex-col items-center text-center md:items-start md:text-left">
+            <a
+              href="#home"
+              onClick={(e) => scrollToSection(e, '#home')}
+              aria-label="Crevello home"
+              className="inline-block mb-4"
+            >
+              <img
+                src="/images/logo-whiteletter.jpg"
+                alt="Crevello — Integrated Marketing Firm"
+                className="h-12 sm:h-14 w-auto mix-blend-screen"
+              />
+            </a>
+            <p className="text-sm text-[#929292] leading-[1.6] max-w-xs mx-auto md:mx-0">
+              Connecting business strategy, digital technology and creative
+              marketing. Built for what&apos;s next.
             </p>
           </div>
 
-          {/* Navigation */}
-          <div className="lg:col-span-2">
-            <h3 className="type-label text-[11px] text-[#141516]/65 mb-4">Navigation</h3>
-            <ul className="space-y-2.5">
+          {/* Navigation Index */}
+          <div className="md:col-span-3 text-center md:text-left">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#7D7D77] mb-4">
+              Index
+            </p>
+            <ul className="space-y-2.5 flex flex-col items-center md:items-start">
               {NAV_ITEMS.map((item) => (
-                <li key={item.href}>
+                <li key={item.id}>
                   <a
                     href={item.href}
-                    onClick={(e) => handleLink(e, item.href)}
-                    className="editorial-link font-display text-sm font-semibold text-[#141516]"
+                    onClick={(e) => scrollToSection(e, item.href)}
+                    className="text-sm text-[#D2D2CC] hover:text-[#FFC400] transition-colors inline-flex items-center gap-1"
                   >
                     {item.label}
                   </a>
@@ -95,99 +63,74 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </ul>
           </div>
 
-          {/* Services */}
-          <div className="lg:col-span-3">
-            <h3 className="type-label text-[11px] text-[#141516]/65 mb-4">Services</h3>
-            <ul className="space-y-2.5">
-              {SERVICES.map((service) => (
-                <li key={service.id}>
-                  <a
-                    href={service.anchor}
-                    onClick={(e) => handleLink(e, service.anchor)}
-                    className="editorial-link font-display text-sm font-semibold text-[#141516]"
-                  >
-                    {service.indexTitle}
-                  </a>
-                </li>
-              ))}
-              <li>
-                <a
-                  href="https://teamfinancials.ca/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="editorial-link font-display text-sm font-medium text-[#141516]/80"
-                >
-                  <span>Sample: teamfinancials.ca</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div className="lg:col-span-3 flex flex-col justify-between gap-6">
+          {/* Location & Web */}
+          <div className="md:col-span-4 flex flex-col items-center text-center md:items-start md:text-left justify-between gap-6">
             <div>
-              <h3 className="type-label text-[11px] text-[#141516]/65 mb-4">Contact</h3>
-              <ul className="space-y-2.5 text-sm font-display font-semibold text-[#141516]">
-                <li>
-                  <a href={BRAND.emailHref} className="editorial-link break-all">
-                    {BRAND.email}
-                  </a>
-                </li>
-                <li>
-                  <a href={BRAND.phoneHref} className="editorial-link tabular-nums">
-                    {BRAND.phoneDisplay}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={BRAND.websiteUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="editorial-link"
-                  >
-                    {BRAND.websiteDisplay}
-                  </a>
-                </li>
-              </ul>
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#7D7D77] mb-4">
+                Location &amp; Web
+              </p>
+              <p className="text-sm text-[#F7F7F2] font-medium mb-2">
+                {BRAND.location}
+              </p>
+              <a
+                href={BRAND.websiteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center justify-center gap-1.5 text-sm text-[#FFC400] hover:text-[#F7F7F2] transition-colors font-medium"
+              >
+                <span>{BRAND.websiteLabel}</span>
+                <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
             </div>
 
-            <div>
+            <div className="flex items-center justify-center md:justify-start">
               <button
                 type="button"
-                onClick={() => onNavigate('#top')}
-                data-cursor="Open"
-                aria-label="Scroll back to the top of the page"
-                className="group inline-flex items-center gap-3 px-4 py-2.5 border border-[#141516] text-[#141516] hover:bg-[#141516] hover:text-[#F7F7F7] type-label text-[11px] transition-colors cursor-pointer"
+                onClick={scrollToTop}
+                className="group inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#929292] hover:text-[#F7F7F2] transition-colors cursor-pointer"
+                aria-label="Scroll back to top"
               >
-                <span>Back to Top</span>
-                <ArrowUp
-                  className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-y-0.5"
-                  aria-hidden="true"
-                />
+                <span>Back to top</span>
+                <span className="inline-flex items-center justify-center w-7 h-7 border border-[#323232] group-hover:border-[#FFC400] group-hover:text-[#FFC400] transition-colors">
+                  <ArrowUp className="w-3.5 h-3.5" />
+                </span>
               </button>
             </div>
           </div>
         </div>
 
-        {/* Oversized Edge-to-Edge CREVELLO Wordmark */}
-        <div className="pt-8 sm:pt-10 pb-4 overflow-hidden">
-          <div ref={wordmarkRef} className="will-change-transform">
-            <p
-              aria-hidden="true"
-              className="font-display font-extrabold uppercase text-[#141516] text-center select-none leading-[0.84] tracking-[-0.045em] text-[clamp(2.9rem,15.2vw,16.2rem)]"
-            >
-              CREVELLO
-            </p>
-          </div>
+        {/* Legal / Copyright line */}
+        <div className="flex flex-col items-center text-center sm:flex-row sm:items-center sm:text-left justify-between gap-3 py-6 text-[11px] text-[#767670] tracking-[0.04em]">
+          <span>
+            &copy; {new Date().getFullYear()} {BRAND.displayName}. All rights
+            reserved.
+          </span>
+          <span>{BRAND.tagline}</span>
         </div>
+      </div>
 
-        {/* Copyright Row */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-[#141516]/20 text-xs font-display text-[#141516]/80">
-          <p>&copy; {new Date().getFullYear()} Crevello. All rights reserved.</p>
-          <p className="font-editorial italic text-sm text-[#141516]">
-            The Crevello Advantage &mdash; Louie &amp; Eric
-          </p>
+      {/* Monumental Typographic Finish */}
+      <div
+        className="w-full overflow-hidden leading-none select-none pt-2 pb-1 sm:pb-2 px-4 md:px-8"
+        aria-hidden="true"
+      >
+        <div className="translate-y-[6%]">
+          <motion.div
+            initial={{ opacity: 0, y: '35%' }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.3 }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            className="flex items-baseline justify-center font-extrabold tracking-[-0.06em] text-[clamp(4.4rem,21vw,22rem)] leading-[0.8] text-[#F7F7F2]/[0.96]"
+          >
+            <span>crevello</span>
+            <span
+              className="inline-block rounded-full bg-[#FFC400] ml-[0.04em] shrink-0"
+              style={{
+                width: '0.18em',
+                height: '0.18em',
+              }}
+            />
+          </motion.div>
         </div>
       </div>
     </footer>

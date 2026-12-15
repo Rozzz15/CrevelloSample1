@@ -1,9 +1,4 @@
-node_modules/
-dist/
-qa/
-.env
-.env.*
-!.env.example
-*.log
+node_modules
+dist
+*.local
 .DS_Store
-.vercel/
